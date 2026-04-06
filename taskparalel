@@ -1,0 +1,54 @@
+from multiprocessing import Process
+import os
+import math
+import time
+
+def task1():
+    print("Process ID:", os.getpid())
+    print("Task 1 : Penjumlahan")
+    result = 10 + 20
+    time.sleep(1)
+    print("Hasil:", result)
+    print()
+
+def task2():
+    print("Process ID:", os.getpid())
+    print("Task 2 : Perkalian")
+    result = 10 * 20
+    time.sleep(1)
+    print("Hasil:", result)
+    print()
+
+def task3():
+    print("Process ID:", os.getpid())
+    print("Task 3 : Pangkat")
+    result = 5 ** 3
+    time.sleep(1)
+    print("Hasil:", result)
+    print()
+
+def task4():
+    print("Process ID:", os.getpid())
+    print("Task 4 : Faktorial")
+    result = math.factorial(5)
+    time.sleep(1)
+    print("Hasil:", result)
+    print()
+
+if __name__ == "__main__":
+    p1 = Process(target=task1)
+    p2 = Process(target=task2)
+    p3 = Process(target=task3)
+    p4 = Process(target=task4)
+
+    p1.start()
+    p2.start()
+    p3.start()
+    p4.start()
+
+    p1.join()
+    p2.join()
+    p3.join()
+    p4.join()
+
+    print("Semua task selesai dijalankan secara paralel")
